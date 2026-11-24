@@ -23,9 +23,10 @@ p1<-ggplot(data=hawks_rat_1)+
   scale_x_discrete(labels=c("HAWK_NORTH_RAT"="North",
                           "HAWK_MID_RAT"="Mid",
                           "HAWK_SOUTH_RAT"="South"))+
-  xlab("Latitudinal range")+
-  ylab("Body condition (weight : wing chord)")+
-  ggtitle("Years 2000-2005")
+  xlab("Latitudinal range (°)")+
+  ylab("Hawk body condition (weight / wing chord)")+
+  ggtitle("Years 2000-2005")+
+  theme_bw()
 
 #Prey first 5 years
 p2<-ggplot(data=prey_abund_1)+
@@ -35,9 +36,10 @@ p2<-ggplot(data=prey_abund_1)+
   scale_x_discrete(labels=c("PREY_NORTH"="North",
                             "PREY_MID"="Mid",
                             "PREY_SOUTH"="South"))+
-  xlab("Latitudinal range")+
-  ylab("Abundance")+
-  ggtitle("Years 2000-2005")
+  xlab("Latitudinal range (°)")+
+  ylab("Average prey abundance")+
+  ggtitle("Years 2000-2005")+
+  theme_bw()
 
 ggarrange(p1,p2)
 
@@ -49,9 +51,10 @@ p3<-ggplot(data=hawks_rat_2)+
   scale_x_discrete(labels=c("HAWK_NORTH_RAT"="North",
                             "HAWK_MID_RAT"="Mid",
                             "HAWK_SOUTH_RAT"="South"))+
-  xlab("Latitudinal range")+
-  ylab("Body condition (weight : wing chord)")+
-  ggtitle("Years 2013-2018")
+  xlab("Latitudinal range (°)")+
+  ylab("Hawk body condition (weight / wing chord)")+
+  ggtitle("Years 2013-2018")+
+  theme_bw()
 
 #Prey last 5 years
 p4<-ggplot(data=prey_abund_2)+
@@ -61,8 +64,9 @@ p4<-ggplot(data=prey_abund_2)+
   scale_x_discrete(labels=c("PREY_NORTH"="North",
                             "PREY_MID"="Mid",
                             "PREY_SOUTH"="South"))+
-  xlab("Latitudinal range")+
-  ylab("Abundance")+
-  ggtitle("Years 2013-2018")
+  xlab("Latitudinal range (°)")+
+  ylab("Average prey abundance")+
+  ggtitle("Years 2013-2018")+
+  theme_bw()
 
 ggarrange(p3,p4)
