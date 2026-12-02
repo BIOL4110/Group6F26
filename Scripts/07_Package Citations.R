@@ -7,5 +7,3 @@ citation("lmerTest")
 citation("performance")
 citation("see")
 citation("ggpubr")
-
-sessionInfo()
