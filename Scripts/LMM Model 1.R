@@ -1,5 +1,5 @@
 library(pacman)
-p_load(ggplot2,dplyr,tidyverse,lme4,lmerTest,performance,see)
+p_load(ggplot2,tidyverse,lme4,lmerTest,performance,see)
 ####Set ranges####
 
 min(raw_filter4$YEAR) #identify first year
@@ -152,9 +152,15 @@ df_1<-df_1 |>
             by=c("YEAR","RANGE_JOIN"="RANGE")) |> 
   select(YEAR,AGE,SEX,RANGE,RATIO,ABUNDANCE)
 
+df_1_rescaled<-df_1 |> 
+  mutate(ABUNDANCE1=ABUNDANCE/10000)
+
 #run lmer
-model4<-lmer(RATIO~ABUNDANCE+(1|AGE)+(1|SEX),data=df_1)
+#removed random effect age due to 0 variance 
+
+model4<-lmer(RATIO~ABUNDANCE1+(1|SEX),data=df_1_rescaled)
 summary(model4)
+confint(model4)
 
 #verify fit of model
 check_model(model4)

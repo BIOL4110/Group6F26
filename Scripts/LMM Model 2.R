@@ -1,5 +1,5 @@
 library(pacman)
-p_load(ggplot2,dplyr,tidyverse,lme4,lmerTest)
+p_load(ggplot2,tidyverse,lme4,lmerTest,performance,see)
 
 max(raw_filter4$YEAR) #identify last year
 
@@ -128,9 +128,13 @@ df_2<-df_2 |>
             by=c("YEAR","RANGE_JOIN"="RANGE")) |> 
   select(YEAR,AGE,SEX,RANGE,RATIO,ABUNDANCE)
 
-model5<-lmer(RATIO~ABUNDANCE+(1|AGE)+(1|SEX),data=df_2)
+df_2_rescaled<-df_2 |> 
+  mutate(ABUNDANCE2=ABUNDANCE/10000)
+
+#run model 
+model5<-lmer(RATIO~ABUNDANCE2+(1|AGE)+(1|SEX),data=df_2_rescaled)
 summary(model5)
+confint(model5)
 
 #verify fit of model
 check_model(model4)
-

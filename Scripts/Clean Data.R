@@ -1,5 +1,5 @@
 library(pacman)
-p_load(ggplot2,dplyr,tidyverse,scales,lubridate)
+p_load(ggplot2,tidyverse,scales,lubridate)
 ####Cleaning data initial####
 
 # Filters all unnecessary columns

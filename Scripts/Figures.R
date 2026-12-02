@@ -4,8 +4,20 @@ p_load(ggpubr,ggplot2)
 ####Linear Regression Analysis#####
 
 ggplot(data=AVG_LAT)+
-  geom_smooth(method="lm",aes(YEAR,HAWK_AVG_LAT,col="Sharp-shinned Hawk"))+
-  geom_smooth(method="lm",aes(YEAR,PREY_AVG_LAT,col="Prey Species"))+
+  geom_smooth(method="lm",level=0.95,aes(YEAR,HAWK_AVG_LAT,col="Sharp-shinned Hawk"))+
+  geom_smooth(method="lm",level=0.95,aes(YEAR,PREY_AVG_LAT,col="Prey Species"))+
+  scale_color_manual(name="Legend",
+                     values=c("Sharp-shinned Hawk"="lightblue",
+                              "Prey Species"="lightgreen"))+
+  xlab("Time (year)")+
+  ylab("Average latitude (°)")+
+  theme_bw()
+
+ggplot(data=AVG_LAT)+
+  geom_smooth(method="lm",se=F,aes(YEAR,HAWK_AVG_LAT,col="Sharp-shinned Hawk"))+
+  geom_smooth(method="lm",se=F,aes(YEAR,PREY_AVG_LAT,col="Prey Species"))+
+  geom_point(aes(YEAR,HAWK_AVG_LAT,col="Sharp-shinned Hawk"))+
+  geom_point(aes(YEAR,PREY_AVG_LAT,col="Prey Species"))+
   scale_color_manual(name="Legend",
                      values=c("Sharp-shinned Hawk"="lightblue",
                               "Prey Species"="lightgreen"))+
@@ -37,7 +49,7 @@ p2<-ggplot(data=prey_abund_1)+
                             "PREY_MID"="Mid",
                             "PREY_SOUTH"="South"))+
   xlab("Latitudinal range (°)")+
-  ylab("Average prey abundance")+
+  ylab("Average annual prey abundance")+
   ggtitle("Years 2000-2005")+
   theme_bw()
 
@@ -65,7 +77,7 @@ p4<-ggplot(data=prey_abund_2)+
                             "PREY_MID"="Mid",
                             "PREY_SOUTH"="South"))+
   xlab("Latitudinal range (°)")+
-  ylab("Average prey abundance")+
+  ylab("Average annual prey abundance")+
   ggtitle("Years 2013-2018")+
   theme_bw()
 

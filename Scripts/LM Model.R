@@ -1,5 +1,5 @@
 library(pacman)
-p_load(ggplot2,dplyr,tidyverse,performance,see)
+p_load(ggplot2,tidyverse,performance,see)
 ####Prepare data####
 
 #hawks
@@ -43,6 +43,7 @@ ggplot(AVG_LAT)+
 #Hawk vs LAT 
 model1<-lm(HAWK_AVG_LAT~YEAR,data=AVG_LAT)
 summary(model1)
+confint(model1)
 
 #verify fit of model 
 check_model(model1)
@@ -50,6 +51,7 @@ check_model(model1)
 #Prey vs LAT 
 model2<-lm(PREY_AVG_LAT~YEAR,data=AVG_LAT)
 summary(model2)
+confint(model2)
 
 #verify fit of model 
 check_model(model2)
@@ -57,6 +59,7 @@ check_model(model2)
 #Hawk vs Prey 
 model3<-lm(HAWK_AVG_LAT~PREY_AVG_LAT,data=AVG_LAT)
 summary(model3)
+confint(model3)
 
 #verify fit of model 
 check_model(model3)
