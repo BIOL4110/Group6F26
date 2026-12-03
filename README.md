@@ -5,7 +5,7 @@ Abigail, Addison, Cole, Lucas, Olivia
 This project investigated the expanding ranges of the sharp-shinned hawk, 
 in relation to prey abundance. We focused on how hawk breeding ranges expanded 
 over recent years. The data used for this project comes from MAPS banding 
-stations. The license to the data set can be found [here](https://ibp-maps-data-exploration-tool.org/app_direct_i/maps/_/IBP_data-use_2023.pdf)
+stations. The license to the data set can be found [here](https://github.com/BIOL4110/Group6F26/blob/0573d6c99052d47091e977ef85f044963d2a19a5/MAPSdatalicense.pdf)
 
 To reproduce this analysis download the scripts folder and data folder. The R 
 code is annotated and specifies which file to select when using file.choose().
