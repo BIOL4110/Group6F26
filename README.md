@@ -2,10 +2,27 @@
 
 Abigail, Addison, Cole, Lucas, Olivia 
 
+This project investigated the expanding ranges of the sharp-shinned hawk, 
+in relation to prey abundance. We focused on how hawk breeding ranges expanded 
+over recent years. The data used for this project comes from MAPS banding 
+stations. 
+
+To reproduce this analysis download the scripts folder and data folder. The R 
+code is annotated and specifies which file to select when using file.choose().
+
+The following packagaes are required for the analysis: 
+tidyverse
+ggplot2
+scales
+lubridate
+lme4
+lmerTest
+performance
+see
+ggpubr
+
 Our team agreement can be found [here](https://github.com/BIOL4110/Group6F26/blob/main/team_agreement.md)
 
-Our R project can be found here [here](https://github.com/BIOL4110/Group6F26/blob/main/Group6_F26.Rproj)
+Our final report rough draft can be found here [insert]
 
-Our final report rough draft can be found here 
-
-Our final report can be found here 
+Our final report can be found here [insert]
