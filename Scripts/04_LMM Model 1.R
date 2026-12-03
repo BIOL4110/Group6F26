@@ -164,3 +164,4 @@ confint(model4)
 
 #verify fit of model
 check_model(model4)
+

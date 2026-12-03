@@ -61,6 +61,7 @@ raw_filter4<-raw_filter4 |>
          DECLNG<999) #removing long/lat values that should not exist
 
 ####Exploratory plot####
+#this step can be skipped: large data set for plotting, make take a while 
 ggplot(raw_filter3, aes(DATE, DECLAT)) +
   geom_point() +
   ylim(25, 70) +
