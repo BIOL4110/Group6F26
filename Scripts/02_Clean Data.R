@@ -56,7 +56,9 @@ raw_filter4 <- raw_filter3 |>
   filter(MONTH %in% c("May", "June", "July", "August"))  
 
 raw_filter4<-raw_filter4 |> 
-  mutate(RAT=WEIGHT/WNG)
+  mutate(RAT=WEIGHT/WNG) |> 
+  filter(DECLAT<70,
+         DECLNG<999) #removing long/lat values that should not exist
 
 ####Exploratory plot####
 ggplot(raw_filter3, aes(DATE, DECLAT)) +
