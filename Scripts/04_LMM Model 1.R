@@ -163,5 +163,5 @@ summary(model4)
 confint(model4)
 
 #verify fit of model
-check_model(model4)
+check_model(model4) 
 
