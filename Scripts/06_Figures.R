@@ -1,7 +1,7 @@
 library(pacman)
 p_load(ggpubr,ggplot2)
 
-####Linear Regression Analysis#####
+####Linear Regression Analysis####
 
 ggplot(data=AVG_LAT)+
   geom_smooth(method="lm",level=0.95,aes(YEAR,HAWK_AVG_LAT,col="Sharp-shinned Hawk"))+
